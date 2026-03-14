@@ -30,6 +30,9 @@
         <% if (running = Query.running.count) > 0 %>
           <span class="text-amber-600"><%= running %> running</span>
         <% end %>
+        <%= link_to "Chains", scratch_chains_path, class: "text-stone-400 hover:text-stone-600" %>
+        <%= link_to "Saved", saved_queries_path, class: "text-stone-400 hover:text-stone-600" %>
+        <%= link_to "Ops", operations_path, class: "text-stone-400 hover:text-stone-600" %>
         <kbd class="text-[10px] text-stone-400 cursor-pointer hover:text-stone-600" title="Keyboard shortcuts">?</kbd>
       </div>
     </header>

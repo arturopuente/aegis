@@ -10,7 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_14_020000) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_14_040000) do
+  create_table "chain_steps", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "position", null: false
+    t.integer "query_id"
+    t.integer "scratch_chain_id", null: false
+    t.text "sql", null: false
+    t.string "status", default: "draft"
+    t.datetime "updated_at", null: false
+    t.index ["query_id"], name: "index_chain_steps_on_query_id"
+    t.index ["scratch_chain_id", "position"], name: "index_chain_steps_on_scratch_chain_id_and_position", unique: true
+    t.index ["scratch_chain_id"], name: "index_chain_steps_on_scratch_chain_id"
+  end
+
   create_table "explain_plans", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.json "parsed_nodes"
@@ -52,5 +65,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_020000) do
     t.index ["status"], name: "index_queries_on_status"
   end
 
+  create_table "saved_queries", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "database"
+    t.string "name", null: false
+    t.json "parameters", default: []
+    t.text "sql", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_saved_queries_on_name", unique: true
+  end
+
+  create_table "scratch_chains", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "database"
+    t.integer "fork_position"
+    t.string "name"
+    t.integer "parent_chain_id"
+    t.datetime "updated_at", null: false
+    t.string "workgroup"
+  end
+
+  add_foreign_key "chain_steps", "queries"
+  add_foreign_key "chain_steps", "scratch_chains"
   add_foreign_key "explain_plans", "queries"
 end

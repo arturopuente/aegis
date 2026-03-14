@@ -56,6 +56,46 @@ Rails.application.routes.draw do
     post :rewrite_suggestions
   end
 
+  # Phase 8: Result set power features
+  scope :results, controller: :results do
+    post :save
+    post :query_local
+    get  :column_stats
+    post :pivot
+    post :diff
+    get  :export
+    get  :chart_data
+    get  :cached_list
+  end
+
+  # Phase 9: Scratch chains
+  resources :scratch_chains, only: [ :index, :show, :create, :destroy ] do
+    member do
+      post :add_step
+      post :run_step
+      post :replay
+      post :fork
+    end
+  end
+
+  # Phase 10: Operations dashboard
+  get  "operations",          to: "operations#index"
+  get  "operations/sessions", to: "operations#sessions"
+  post "operations/kill",     to: "operations#kill"
+  get  "operations/timeline", to: "operations#timeline"
+  get  "operations/table_health", to: "operations#table_health"
+
+  # Phase 11: Smart parameterization
+  resources :saved_queries do
+    member do
+      post :run
+    end
+    collection do
+      post :extract_params
+      get  :column_values
+    end
+  end
+
   # Phase 3: Schema browser
   scope :schema, controller: :schema_browser, as: :schema_browser do
     get :databases

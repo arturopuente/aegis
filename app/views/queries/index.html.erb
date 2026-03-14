@@ -110,7 +110,8 @@
     <%# Results grid %>
     <div id="results-container"
          class="flex-1 min-h-[200px] overflow-hidden"
-         data-controller="results">
+         data-controller="results result-actions"
+         data-result-actions-query-id-value="">
       <div id="results-grid" class="h-full w-full"></div>
     </div>
   </div>
@@ -131,6 +132,33 @@
       document.getElementById("query-form")?.requestSubmit()
       sqlInput.value = original
     }
+  })
+  // Result actions
+  document.addEventListener("transient-menu:export", () => {
+    const ctrl = document.querySelector('[data-controller~="result-actions"]')?.__stimulusController
+    || window.Stimulus?.getControllerForElementAndIdentifier(
+      document.querySelector('[data-controller~="result-actions"]'), "result-actions")
+    if (ctrl) ctrl.showExportMenu()
+  })
+  document.addEventListener("transient-menu:save-duckdb", () => {
+    const ctrl = window.Stimulus?.getControllerForElementAndIdentifier(
+      document.querySelector('[data-controller~="result-actions"]'), "result-actions")
+    if (ctrl) ctrl.saveToDuckDB()
+  })
+  document.addEventListener("transient-menu:chart", () => {
+    const ctrl = window.Stimulus?.getControllerForElementAndIdentifier(
+      document.querySelector('[data-controller~="result-actions"]'), "result-actions")
+    if (ctrl) ctrl.showChart()
+  })
+  document.addEventListener("transient-menu:pivot", () => {
+    const ctrl = window.Stimulus?.getControllerForElementAndIdentifier(
+      document.querySelector('[data-controller~="result-actions"]'), "result-actions")
+    if (ctrl) ctrl.showPivotDialog()
+  })
+  document.addEventListener("transient-menu:diff", () => {
+    const ctrl = window.Stimulus?.getControllerForElementAndIdentifier(
+      document.querySelector('[data-controller~="result-actions"]'), "result-actions")
+    if (ctrl) ctrl.showDiffDialog()
   })
   document.addEventListener("transient-menu:describe-table", () => {
     // Get selected table from schema browser or editor context
