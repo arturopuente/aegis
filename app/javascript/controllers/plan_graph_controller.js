@@ -1,21 +1,21 @@
 import { Controller } from "@hotwired/stimulus"
 
 const NODE_COLORS = {
-  Output: "#a78bfa",      // purple
-  TableScan: "#60a5fa",   // blue
-  ScanFilter: "#fbbf24",  // amber
-  Filter: "#fbbf24",
-  InnerJoin: "#c084fc",   // violet
-  LeftJoin: "#c084fc",
-  CrossJoin: "#c084fc",
-  Join: "#c084fc",
-  Aggregate: "#34d399",   // emerald
-  TopN: "#fb923c",        // orange
-  Sort: "#fb923c",
-  Exchange: "#94a3b8",    // slate
-  Project: "#67e8f9",     // cyan
-  Limit: "#fb923c",
-  default: "#a1a1aa"      // zinc
+  Output: "#7c3aed",      // violet-600
+  TableScan: "#2563eb",   // blue-600
+  ScanFilter: "#d97706",  // amber-600
+  Filter: "#d97706",
+  InnerJoin: "#9333ea",   // purple-600
+  LeftJoin: "#9333ea",
+  CrossJoin: "#9333ea",
+  Join: "#9333ea",
+  Aggregate: "#059669",   // emerald-600
+  TopN: "#ea580c",        // orange-600
+  Sort: "#ea580c",
+  Exchange: "#64748b",    // slate-500
+  Project: "#0891b2",     // cyan-600
+  Limit: "#ea580c",
+  default: "#78716c"      // stone-500
 }
 
 const NODE_WIDTH = 200
@@ -110,7 +110,7 @@ export default class extends Controller {
       line.setAttribute("y1", y + NODE_HEIGHT)
       line.setAttribute("x2", cx)
       line.setAttribute("y2", cy)
-      line.setAttribute("stroke", "#3f3f46")
+      line.setAttribute("stroke", "#d6d3d1")
       line.setAttribute("stroke-width", "2")
       svg.appendChild(line)
 
@@ -124,7 +124,7 @@ export default class extends Controller {
     rect.setAttribute("width", NODE_WIDTH)
     rect.setAttribute("height", NODE_HEIGHT)
     rect.setAttribute("rx", "6")
-    rect.setAttribute("fill", "#27272a")
+    rect.setAttribute("fill", "#fafaf9")
     rect.setAttribute("stroke", color)
     rect.setAttribute("stroke-width", "1.5")
     rect.setAttribute("class", "cursor-pointer")
@@ -149,7 +149,7 @@ export default class extends Controller {
       rowText.setAttribute("x", x + NODE_WIDTH / 2)
       rowText.setAttribute("y", y + 36)
       rowText.setAttribute("text-anchor", "middle")
-      rowText.setAttribute("fill", "#71717a")
+      rowText.setAttribute("fill", "#78716c")
       rowText.setAttribute("font-size", "10")
       rowText.setAttribute("font-family", "ui-monospace, monospace")
       rowText.textContent = `~${this.formatNumber(node.estimated_rows)} rows`
@@ -163,10 +163,10 @@ export default class extends Controller {
     this.detailTarget.classList.remove("hidden")
     this.detailTitleTarget.textContent = node.type
     this.detailContentTarget.innerHTML = `
-      ${node.detail ? `<div><span class="text-zinc-600">Detail:</span> ${this.escapeHtml(node.detail)}</div>` : ""}
-      ${node.estimated_rows != null ? `<div><span class="text-zinc-600">Est. rows:</span> ${this.formatNumber(node.estimated_rows)}</div>` : ""}
-      ${node.columns?.length ? `<div><span class="text-zinc-600">Columns:</span> ${node.columns.join(", ")}</div>` : ""}
-      <div><span class="text-zinc-600">Children:</span> ${node.children?.length || 0}</div>
+      ${node.detail ? `<div><span class="text-stone-400">Detail:</span> ${this.escapeHtml(node.detail)}</div>` : ""}
+      ${node.estimated_rows != null ? `<div><span class="text-stone-400">Est. rows:</span> ${this.formatNumber(node.estimated_rows)}</div>` : ""}
+      ${node.columns?.length ? `<div><span class="text-stone-400">Columns:</span> ${node.columns.join(", ")}</div>` : ""}
+      <div><span class="text-stone-400">Children:</span> ${node.children?.length || 0}</div>
     `
   }
 

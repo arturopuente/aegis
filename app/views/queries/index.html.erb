@@ -1,14 +1,14 @@
 <%= turbo_stream_from "queries" %>
 
 <%# Left sidebar: status buffer %>
-<aside class="w-80 bg-zinc-900 border-r border-zinc-800 flex flex-col shrink-0 overflow-hidden">
+<aside class="w-80 bg-stone-100 border-r border-stone-200 flex flex-col shrink-0 overflow-hidden">
 
   <%# Running queries %>
   <% if @running_queries.any? %>
-    <div class="border-b border-zinc-800">
+    <div class="border-b border-stone-200">
       <div class="px-3 py-2 flex items-center justify-between">
-        <h2 class="text-xs font-semibold text-amber-400 uppercase tracking-wide">Running</h2>
-        <span class="text-xs text-zinc-600"><%= @running_queries.size %></span>
+        <h2 class="text-xs font-semibold text-amber-700 uppercase tracking-wide">Running</h2>
+        <span class="text-xs text-stone-400"><%= @running_queries.size %></span>
       </div>
       <div id="running-queries">
         <% @running_queries.each do |query| %>
@@ -20,10 +20,10 @@
 
   <%# Pinned tables %>
   <% if @pinned_tables.any? %>
-    <div class="border-b border-zinc-800">
+    <div class="border-b border-stone-200">
       <div class="px-3 py-2 flex items-center justify-between">
-        <h2 class="text-xs font-semibold text-zinc-400 uppercase tracking-wide">Pinned Tables</h2>
-        <span class="text-xs text-zinc-600"><%= @pinned_tables.size %></span>
+        <h2 class="text-xs font-semibold text-stone-500 uppercase tracking-wide">Pinned Tables</h2>
+        <span class="text-xs text-stone-400"><%= @pinned_tables.size %></span>
       </div>
       <div id="pinned-tables">
         <% @pinned_tables.each do |pt| %>
@@ -35,13 +35,13 @@
 
   <%# Query history %>
   <div class="flex-1 flex flex-col overflow-hidden">
-    <div class="px-3 py-2 border-b border-zinc-800 flex items-center justify-between">
-      <h2 class="text-xs font-semibold text-zinc-400 uppercase tracking-wide">History</h2>
+    <div class="px-3 py-2 border-b border-stone-200 flex items-center justify-between">
+      <h2 class="text-xs font-semibold text-stone-500 uppercase tracking-wide">History</h2>
       <div class="flex items-center gap-2">
-        <span class="text-xs text-zinc-600"><%= @queries.size %></span>
+        <span class="text-xs text-stone-400"><%= @queries.size %></span>
         <% if @queries.any? %>
           <%= button_to "Clear", clear_queries_path, method: :delete,
-            class: "text-[10px] text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer" %>
+            class: "text-[10px] text-stone-400 hover:text-stone-600 transition-colors cursor-pointer" %>
         <% end %>
       </div>
     </div>
@@ -54,31 +54,31 @@
 <%# Center: editor + results %>
 <div class="flex-1 flex flex-col overflow-hidden">
   <%# Toolbar %>
-  <div class="flex items-center gap-3 px-4 py-2 bg-zinc-900 border-b border-zinc-800 shrink-0">
+  <div class="flex items-center gap-3 px-4 py-2 bg-stone-100 border-b border-stone-200 shrink-0">
     <%= form_with model: @query, url: queries_path, id: "query-form", class: "contents", data: { turbo_stream: true } do |f| %>
       <%= f.hidden_field :sql, id: "query-sql-input" %>
       <div class="flex items-center gap-2">
-        <label class="text-xs text-zinc-500">Database</label>
+        <label class="text-xs text-stone-500">Database</label>
         <%= f.text_field :database,
           placeholder: "default",
-          class: "bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-xs text-zinc-200 w-36 focus:outline-none focus:border-zinc-500" %>
+          class: "bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 w-36 focus:outline-none focus:border-stone-400" %>
       </div>
       <div class="flex items-center gap-2">
-        <label class="text-xs text-zinc-500">Workgroup</label>
+        <label class="text-xs text-stone-500">Workgroup</label>
         <%= f.text_field :workgroup,
           placeholder: "primary",
-          class: "bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-xs text-zinc-200 w-36 focus:outline-none focus:border-zinc-500" %>
+          class: "bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 w-36 focus:outline-none focus:border-stone-400" %>
       </div>
       <div class="flex-1"></div>
       <%= f.submit "Run ⌘↵",
-        class: "bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-medium px-3 py-1.5 rounded cursor-pointer transition-colors" %>
+        class: "bg-stone-800 hover:bg-stone-700 text-white text-xs font-medium px-3 py-1.5 rounded cursor-pointer transition-colors" %>
     <% end %>
   </div>
 
   <%# Monaco editor %>
   <div class="flex-1 min-h-0 flex flex-col" data-controller="sql-intelligence">
     <div id="monaco-editor"
-         class="flex-1 min-h-[200px]"
+         class="flex-1 min-h-[200px] border-b border-stone-200"
          data-controller="monaco"
          data-monaco-form-id-value="query-form"
          data-monaco-input-id-value="query-sql-input">
@@ -86,7 +86,7 @@
 
     <%# Status bar %>
     <div id="query-status-bar"
-         class="px-4 py-1.5 bg-zinc-900 border-y border-zinc-800 text-xs text-zinc-500 shrink-0 flex flex-col gap-0.5"
+         class="px-4 py-1.5 bg-stone-100 border-b border-stone-200 text-xs text-stone-500 shrink-0 flex flex-col gap-0.5"
          data-controller="query-status cost-badge"
          data-query-status-query-id-value="">
       <div class="flex items-center justify-between">
@@ -95,10 +95,10 @@
           <span id="status-bytes" class="hidden"></span>
           <span id="status-cost" class="hidden"></span>
           <span id="status-duration" class="hidden"></span>
-          <span id="status-error" class="hidden text-red-400"></span>
+          <span id="status-error" class="hidden text-red-600"></span>
           <span id="cost-warnings" class="hidden"></span>
         </div>
-        <div id="daily-stats" class="flex items-center gap-3 text-zinc-600">
+        <div id="daily-stats" class="flex items-center gap-3 text-stone-400">
           <span>Today: <%= @daily_stats[:query_count] %> queries</span>
           <span><%= number_to_human_size(@daily_stats[:bytes_scanned]) %> scanned</span>
           <span>~$<%= @daily_stats[:cost] %></span>
@@ -134,7 +134,7 @@
   })
   document.addEventListener("transient-menu:describe-table", () => {
     // Get selected table from schema browser or editor context
-    const activeTable = document.querySelector("[data-schema-table].bg-zinc-800")
+    const activeTable = document.querySelector("[data-schema-table].bg-stone-200")
     if (activeTable) {
       const table = activeTable.dataset.schemaTable
       const monaco = document.querySelector('[data-controller~="monaco"]')
@@ -145,15 +145,15 @@
 </script>
 
 <%# Right sidebar: schema browser %>
-<aside class="w-64 bg-zinc-900 border-l border-zinc-800 flex flex-col shrink-0 overflow-hidden"
+<aside class="w-64 bg-stone-100 border-l border-stone-200 flex flex-col shrink-0 overflow-hidden"
        data-controller="schema-browser">
-  <div class="px-3 py-2 border-b border-zinc-800 flex items-center justify-between">
-    <h2 class="text-xs font-semibold text-zinc-400 uppercase tracking-wide">Schema</h2>
-    <button class="text-[10px] text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer"
+  <div class="px-3 py-2 border-b border-stone-200 flex items-center justify-between">
+    <h2 class="text-xs font-semibold text-stone-500 uppercase tracking-wide">Schema</h2>
+    <button class="text-[10px] text-stone-400 hover:text-stone-600 transition-colors cursor-pointer"
             data-action="click->schema-browser#loadDatabases">refresh</button>
   </div>
   <div class="flex-1 overflow-y-auto" data-schema-browser-target="tree">
-    <span class="text-[10px] text-zinc-600 px-3 py-2 block">Loading...</span>
+    <span class="text-[10px] text-stone-400 px-3 py-2 block">Loading...</span>
   </div>
-  <div class="hidden border-t border-zinc-800 max-h-48 overflow-y-auto" data-schema-browser-target="panel"></div>
+  <div class="hidden border-t border-stone-200 max-h-48 overflow-y-auto" data-schema-browser-target="panel"></div>
 </aside>

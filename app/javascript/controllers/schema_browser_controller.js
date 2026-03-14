@@ -17,7 +17,7 @@ export default class extends Controller {
       this.treeTarget.innerHTML = html
     } catch (err) {
       this.treeTarget.innerHTML =
-        `<div class="px-3 py-2 text-[10px] text-red-400">Failed to load schema</div>`
+        `<div class="px-3 py-2 text-[10px] text-red-600">Failed to load schema</div>`
       console.error("Schema browser load error:", err)
     }
   }
@@ -60,11 +60,11 @@ export default class extends Controller {
       const sizeStr = this.humanSize(data.total_size_bytes)
       const html = `
         <div class="px-3 py-2 space-y-1">
-          <div class="text-[10px] text-zinc-500">S3 Location</div>
-          <div class="text-[10px] text-zinc-400 break-all">${data.location}</div>
+          <div class="text-[10px] text-stone-500">S3 Location</div>
+          <div class="text-[10px] text-stone-600 break-all">${data.location}</div>
           <div class="flex items-center gap-3 mt-1">
-            <span class="text-[10px] text-zinc-400">${data.file_count}${data.capped ? '+' : ''} files</span>
-            <span class="text-[10px] text-zinc-400">${sizeStr}</span>
+            <span class="text-[10px] text-stone-600">${data.file_count}${data.capped ? '+' : ''} files</span>
+            <span class="text-[10px] text-stone-600">${sizeStr}</span>
           </div>
         </div>`
       this.showPanel(html)

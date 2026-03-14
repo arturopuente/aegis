@@ -31,7 +31,7 @@ export default class extends Controller {
       this.loadedValue = true
     } catch (err) {
       this.lazyContentTarget.innerHTML =
-        `<span class="text-[10px] text-red-400 px-3">Failed to load</span>`
+        `<span class="text-[10px] text-red-600 px-3">Failed to load</span>`
       console.error("Section fold load error:", err)
     }
   }

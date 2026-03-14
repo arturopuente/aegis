@@ -131,10 +131,10 @@ export default class extends Controller {
     this.gridApi = createGrid(gridDiv, {
       columnDefs, rowData,
       theme: themeAlpine.withParams({
-        backgroundColor: "#18181b", foregroundColor: "#e4e4e7",
-        headerBackgroundColor: "#27272a", headerFontWeight: 600,
-        headerTextColor: "#a1a1aa", borderColor: "#3f3f46",
-        rowBorder: "#27272a", oddRowBackgroundColor: "#1c1c20",
+        backgroundColor: "#fafaf9", foregroundColor: "#292524",
+        headerBackgroundColor: "#f5f5f4", headerFontWeight: 600,
+        headerTextColor: "#57534e", borderColor: "#e7e5e4",
+        rowBorder: "#f5f5f4", oddRowBackgroundColor: "#f5f5f2",
       }),
       defaultColDef: { flex: 1, minWidth: 100 },
       animateRows: false, suppressCellFocus: true

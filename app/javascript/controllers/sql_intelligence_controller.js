@@ -205,7 +205,7 @@ export default class extends Controller {
     const warningEl = document.getElementById("sql-warnings")
     if (warningEl) {
       warningEl.innerHTML = warnings.map(w =>
-        `<span class="text-amber-400 text-[10px]">${w.message || w.reason}</span>`
+        `<span class="text-amber-600 text-[10px]">${w.message || w.reason}</span>`
       ).join(" | ")
       warningEl.classList.remove("hidden")
     }

@@ -19,18 +19,18 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="h-full flex flex-col bg-zinc-950 text-zinc-200 overflow-hidden"
+  <body class="h-full flex flex-col bg-stone-50 text-stone-800 overflow-hidden"
         data-controller="transient-menu command-palette">
-    <header class="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800 shrink-0">
+    <header class="flex items-center justify-between px-4 py-2 bg-stone-100 border-b border-stone-200 shrink-0">
       <div class="flex items-center gap-3">
-        <h1 class="text-sm font-bold tracking-wider text-zinc-100 uppercase">aegis</h1>
-        <span class="text-xs text-zinc-500">Athena Porcelain</span>
+        <h1 class="text-sm font-bold tracking-wider text-stone-900 uppercase">aegis</h1>
+        <span class="text-xs text-stone-400">Athena Porcelain</span>
       </div>
-      <div id="global-status" class="text-xs text-zinc-500 flex items-center gap-3">
+      <div id="global-status" class="text-xs text-stone-500 flex items-center gap-3">
         <% if (running = Query.running.count) > 0 %>
-          <span class="text-amber-400"><%= running %> running</span>
+          <span class="text-amber-600"><%= running %> running</span>
         <% end %>
-        <kbd class="text-[10px] text-zinc-600 cursor-pointer hover:text-zinc-400" title="Keyboard shortcuts">?</kbd>
+        <kbd class="text-[10px] text-stone-400 cursor-pointer hover:text-stone-600" title="Keyboard shortcuts">?</kbd>
       </div>
     </header>
 
@@ -43,11 +43,11 @@
 
     <%# Command palette modal %>
     <div class="hidden fixed inset-0 z-50" data-command-palette-target="modal">
-      <div class="fixed inset-0 bg-black/50" data-action="click->command-palette#close"></div>
-      <div class="fixed top-[20%] left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border border-zinc-700 rounded-lg shadow-xl w-[560px] max-h-[60vh] flex flex-col">
-        <div class="p-3 border-b border-zinc-700">
+      <div class="fixed inset-0 bg-stone-900/20" data-action="click->command-palette#close"></div>
+      <div class="fixed top-[20%] left-1/2 -translate-x-1/2 z-50 bg-white border border-stone-200 rounded-lg shadow-xl w-[560px] max-h-[60vh] flex flex-col">
+        <div class="p-3 border-b border-stone-200">
           <input type="text"
-                 class="w-full bg-transparent text-sm text-zinc-200 placeholder-zinc-600 outline-none"
+                 class="w-full bg-transparent text-sm text-stone-800 placeholder-stone-400 outline-none"
                  placeholder="Search tables, queries, columns..."
                  data-command-palette-target="input"
                  data-action="input->command-palette#search"

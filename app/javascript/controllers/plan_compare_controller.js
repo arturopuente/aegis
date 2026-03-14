@@ -1,10 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 
 const NODE_COLORS = {
-  Output: "#a78bfa", TableScan: "#60a5fa", ScanFilter: "#fbbf24", Filter: "#fbbf24",
-  InnerJoin: "#c084fc", LeftJoin: "#c084fc", Join: "#c084fc", Aggregate: "#34d399",
-  TopN: "#fb923c", Sort: "#fb923c", Exchange: "#94a3b8", Project: "#67e8f9",
-  default: "#a1a1aa"
+  Output: "#7c3aed", TableScan: "#2563eb", ScanFilter: "#d97706", Filter: "#d97706",
+  InnerJoin: "#9333ea", LeftJoin: "#9333ea", Join: "#9333ea", Aggregate: "#059669",
+  TopN: "#ea580c", Sort: "#ea580c", Exchange: "#64748b", Project: "#0891b2",
+  default: "#78716c"
 }
 
 const NODE_WIDTH = 160
@@ -92,7 +92,7 @@ export default class extends Controller {
       line.setAttribute("y1", y + NODE_HEIGHT)
       line.setAttribute("x2", cl.x + offsetX + NODE_WIDTH / 2)
       line.setAttribute("y2", cl.y + offsetY)
-      line.setAttribute("stroke", "#3f3f46")
+      line.setAttribute("stroke", "#d6d3d1")
       line.setAttribute("stroke-width", "1.5")
       svg.appendChild(line)
       this.drawNode(svg, child, cl, offsetX, offsetY, side)
@@ -104,7 +104,7 @@ export default class extends Controller {
     rect.setAttribute("width", NODE_WIDTH)
     rect.setAttribute("height", NODE_HEIGHT)
     rect.setAttribute("rx", "5")
-    rect.setAttribute("fill", diffColor ? `${diffColor}15` : "#27272a")
+    rect.setAttribute("fill", diffColor ? `${diffColor}15` : "#fafaf9")
     rect.setAttribute("stroke", diffColor || color)
     rect.setAttribute("stroke-width", diffColor ? "2" : "1")
     svg.appendChild(rect)
@@ -125,7 +125,7 @@ export default class extends Controller {
       rt.setAttribute("x", x + NODE_WIDTH / 2)
       rt.setAttribute("y", y + 32)
       rt.setAttribute("text-anchor", "middle")
-      rt.setAttribute("fill", "#71717a")
+      rt.setAttribute("fill", "#78716c")
       rt.setAttribute("font-size", "9")
       rt.setAttribute("font-family", "ui-monospace, monospace")
       rt.textContent = `~${this.fmt(node.estimated_rows)} rows`

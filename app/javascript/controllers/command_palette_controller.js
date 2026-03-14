@@ -78,16 +78,16 @@ export default class extends Controller {
   renderResults() {
     this.resultsTarget.innerHTML = this.items.map((item, i) => `
       <div class="flex items-center gap-3 px-3 py-1.5 cursor-pointer transition-colors
-                  ${i === this.selectedIndex ? 'bg-zinc-700' : 'hover:bg-zinc-800'}"
+                  ${i === this.selectedIndex ? 'bg-stone-100' : 'hover:bg-stone-50'}"
            data-action="click->command-palette#selectItem"
            data-index="${i}">
         <span class="text-[9px] px-1 rounded
-          ${item.type === 'table' ? 'text-blue-400 bg-blue-400/10' :
-            item.type === 'query' ? 'text-emerald-400 bg-emerald-400/10' :
-            item.type === 'column' ? 'text-amber-400 bg-amber-400/10' :
-            'text-zinc-500 bg-zinc-500/10'}">${item.type}</span>
-        <span class="text-xs text-zinc-300 flex-1 truncate">${item.label}</span>
-        <span class="text-[10px] text-zinc-600 truncate max-w-[200px]">${item.detail || ''}</span>
+          ${item.type === 'table' ? 'text-blue-700 bg-blue-100' :
+            item.type === 'query' ? 'text-emerald-700 bg-emerald-100' :
+            item.type === 'column' ? 'text-amber-700 bg-amber-100' :
+            'text-stone-500 bg-stone-100'}">${item.type}</span>
+        <span class="text-xs text-stone-700 flex-1 truncate">${item.label}</span>
+        <span class="text-[10px] text-stone-400 truncate max-w-[200px]">${item.detail || ''}</span>
       </div>
     `).join("")
   }

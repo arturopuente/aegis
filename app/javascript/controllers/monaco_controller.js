@@ -32,7 +32,7 @@ export default class extends Controller {
       this.editor = monaco.editor.create(this.element, {
         value: "SELECT 1;",
         language: "sql",
-        theme: "vs-dark",
+        theme: "vs",
         fontFamily: "'Monaco', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace",
         fontSize: 16,
         lineHeight: 24,

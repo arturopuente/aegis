@@ -79,18 +79,18 @@ export default class extends Controller {
     const parts = []
 
     highSeverity.forEach(w => {
-      parts.push(`<span class="text-red-400" title="${this.escapeHtml(w.suggestion || '')}">${this.escapeHtml(w.message)}</span>`)
+      parts.push(`<span class="text-red-600" title="${this.escapeHtml(w.suggestion || '')}">${this.escapeHtml(w.message)}</span>`)
     })
 
     medSeverity.forEach(w => {
-      parts.push(`<span class="text-amber-400" title="${this.escapeHtml(w.suggestion || '')}">${this.escapeHtml(w.message)}</span>`)
+      parts.push(`<span class="text-amber-600" title="${this.escapeHtml(w.suggestion || '')}">${this.escapeHtml(w.message)}</span>`)
     })
 
     infoSeverity.forEach(w => {
-      parts.push(`<span class="text-blue-400">${this.escapeHtml(w.message)}</span>`)
+      parts.push(`<span class="text-blue-600">${this.escapeHtml(w.message)}</span>`)
     })
 
-    el.innerHTML = parts.join('<span class="text-zinc-700 mx-1">|</span>')
+    el.innerHTML = parts.join('<span class="text-stone-300 mx-1">|</span>')
     el.classList.remove("hidden")
 
     // Hook into form submission for high severity warnings

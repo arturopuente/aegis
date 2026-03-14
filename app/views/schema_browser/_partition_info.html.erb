@@ -1,17 +1,17 @@
 <div class="px-3 py-2 space-y-2">
   <% if detail[:partition_projection] %>
     <div class="flex items-center gap-1">
-      <span class="text-[9px] px-1 rounded text-blue-400 bg-blue-400/10">Partition Projection</span>
-      <span class="text-[10px] text-zinc-500">enabled</span>
+      <span class="text-[9px] px-1 rounded text-blue-700 bg-blue-100">Partition Projection</span>
+      <span class="text-[10px] text-stone-500">enabled</span>
     </div>
   <% end %>
 
   <div class="flex items-center gap-3">
-    <span class="text-[10px] text-zinc-500">
-      <span class="text-zinc-300"><%= partitions.size %><%= partitions.size >= 10_000 ? "+" : "" %></span> partitions
+    <span class="text-[10px] text-stone-500">
+      <span class="text-stone-700"><%= partitions.size %><%= partitions.size >= 10_000 ? "+" : "" %></span> partitions
     </span>
     <% if detail[:partition_keys].any? %>
-      <span class="text-[10px] text-zinc-600">
+      <span class="text-[10px] text-stone-400">
         keys: <%= detail[:partition_keys].map { |p| p[:name] }.join(", ") %>
       </span>
     <% end %>
@@ -20,26 +20,26 @@
   <% if partitions.any? %>
     <% newest = partitions.max_by { |p| p[:creation_time] || Time.at(0) } %>
     <% if newest[:creation_time] %>
-      <div class="text-[10px] text-zinc-500">
-        Last added: <span class="text-zinc-400"><%= time_ago_in_words(newest[:creation_time]) %> ago</span>
+      <div class="text-[10px] text-stone-500">
+        Last added: <span class="text-stone-600"><%= time_ago_in_words(newest[:creation_time]) %> ago</span>
         (<%= newest[:values].join("/") %>)
       </div>
     <% end %>
 
     <div class="max-h-32 overflow-y-auto mt-1">
       <% partitions.last(20).reverse.each do |p| %>
-        <div class="text-[10px] text-zinc-600 py-0.5 flex items-center gap-2 hover:text-zinc-400 cursor-pointer"
+        <div class="text-[10px] text-stone-400 py-0.5 flex items-center gap-2 hover:text-stone-600 cursor-pointer"
              data-action="click->schema-browser#filterByPartition"
              data-partition-values="<%= p[:values].join('/') %>"
              data-partition-keys="<%= detail[:partition_keys].map { |pk| pk[:name] }.join(',') %>">
           <span><%= p[:values].join(" / ") %></span>
           <% if p[:creation_time] %>
-            <span class="text-zinc-700"><%= p[:creation_time].strftime("%Y-%m-%d") %></span>
+            <span class="text-stone-300"><%= p[:creation_time].strftime("%Y-%m-%d") %></span>
           <% end %>
         </div>
       <% end %>
     </div>
   <% else %>
-    <div class="text-[10px] text-zinc-600">No partitions found (may use projection)</div>
+    <div class="text-[10px] text-stone-400">No partitions found (may use projection)</div>
   <% end %>
 </div>

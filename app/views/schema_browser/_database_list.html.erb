@@ -1,16 +1,16 @@
 <% @databases.each do |db| %>
   <div class="group" data-controller="section-fold" data-section-fold-url-value="<%= schema_browser_tables_path(database: db[:name]) %>">
-    <button class="w-full flex items-center gap-1.5 px-3 py-1.5 text-left hover:bg-zinc-800/50 transition-colors"
+    <button class="w-full flex items-center gap-1.5 px-3 py-1.5 text-left hover:bg-stone-200/50 transition-colors"
             data-action="click->section-fold#toggle">
-      <span class="text-zinc-600 text-[10px] transition-transform" data-section-fold-target="arrow">&#9654;</span>
-      <span class="text-xs text-zinc-300 font-medium"><%= db[:name] %></span>
+      <span class="text-stone-400 text-[10px] transition-transform" data-section-fold-target="arrow">&#9654;</span>
+      <span class="text-xs text-stone-700 font-medium"><%= db[:name] %></span>
       <% if db[:description].present? %>
-        <span class="text-[10px] text-zinc-600 truncate ml-1"><%= db[:description] %></span>
+        <span class="text-[10px] text-stone-400 truncate ml-1"><%= db[:description] %></span>
       <% end %>
     </button>
     <div class="hidden pl-3" data-section-fold-target="content">
       <div data-section-fold-target="lazyContent" class="py-1">
-        <span class="text-[10px] text-zinc-600 px-3">Loading...</span>
+        <span class="text-[10px] text-stone-400 px-3">Loading...</span>
       </div>
     </div>
   </div>
