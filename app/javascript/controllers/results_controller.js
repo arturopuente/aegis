@@ -22,6 +22,12 @@ export default class extends Controller {
     const queryId = event.detail?.queryId
     if (!queryId) return
     this.loadResults(queryId)
+
+    // Update result-actions controller with current query ID
+    const container = document.querySelector('[data-controller~="result-actions"]')
+    if (container) {
+      container.dataset.resultActionsQueryIdValue = queryId
+    }
   }
 
   async loadResults(queryId) {
