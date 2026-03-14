@@ -1,0 +1,16 @@
+<%= turbo_stream.prepend "query-history" do %>
+  <%= render partial: "query_history_entry", locals: { query: @query } %>
+<% end %>
+
+<%= turbo_stream.replace "query-status-bar" do %>
+  <div id="query-status-bar"
+       class="px-4 py-1.5 bg-zinc-900 border-y border-zinc-800 text-xs text-zinc-500 shrink-0 flex items-center gap-4"
+       data-controller="query-status"
+       data-query-status-query-id-value="<%= @query.id %>">
+    <span id="status-text">Submitted…</span>
+    <span id="status-bytes" class="hidden"></span>
+    <span id="status-cost" class="hidden"></span>
+    <span id="status-duration" class="hidden"></span>
+    <span id="status-error" class="hidden text-red-400"></span>
+  </div>
+<% end %>

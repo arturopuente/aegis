@@ -1,0 +1,72 @@
+<%= turbo_stream_from "queries" %>
+
+<%# Left sidebar: query history %>
+<aside class="w-72 bg-zinc-900 border-r border-zinc-800 flex flex-col shrink-0 overflow-hidden">
+  <div class="px-3 py-2 border-b border-zinc-800 flex items-center justify-between">
+    <h2 class="text-xs font-semibold text-zinc-400 uppercase tracking-wide">History</h2>
+    <div class="flex items-center gap-2">
+      <span class="text-xs text-zinc-600"><%= @queries.size %></span>
+      <% if @queries.any? %>
+        <%= button_to "Clear", clear_queries_path, method: :delete,
+          class: "text-[10px] text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer" %>
+      <% end %>
+    </div>
+  </div>
+  <div id="query-history" class="flex-1 overflow-y-auto" data-controller="query-history">
+    <%= render partial: "query_history_entry", collection: @queries, as: :query %>
+  </div>
+</aside>
+
+<%# Center: editor + results %>
+<div class="flex-1 flex flex-col overflow-hidden">
+  <%# Toolbar %>
+  <div class="flex items-center gap-3 px-4 py-2 bg-zinc-900 border-b border-zinc-800 shrink-0">
+    <%= form_with model: @query, url: queries_path, id: "query-form", class: "contents", data: { turbo_stream: true } do |f| %>
+      <%= f.hidden_field :sql, id: "query-sql-input" %>
+      <div class="flex items-center gap-2">
+        <label class="text-xs text-zinc-500">Database</label>
+        <%= f.text_field :database,
+          placeholder: "default",
+          class: "bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-xs text-zinc-200 w-36 focus:outline-none focus:border-zinc-500" %>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-xs text-zinc-500">Workgroup</label>
+        <%= f.text_field :workgroup,
+          placeholder: "primary",
+          class: "bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-xs text-zinc-200 w-36 focus:outline-none focus:border-zinc-500" %>
+      </div>
+      <div class="flex-1"></div>
+      <%= f.submit "Run ⌘↵",
+        class: "bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-medium px-3 py-1.5 rounded cursor-pointer transition-colors" %>
+    <% end %>
+  </div>
+
+  <%# Monaco editor %>
+  <div class="flex-1 min-h-0 flex flex-col">
+    <div id="monaco-editor"
+         class="flex-1 min-h-[200px]"
+         data-controller="monaco"
+         data-monaco-form-id-value="query-form"
+         data-monaco-input-id-value="query-sql-input">
+    </div>
+
+    <%# Status bar %>
+    <div id="query-status-bar"
+         class="px-4 py-1.5 bg-zinc-900 border-y border-zinc-800 text-xs text-zinc-500 shrink-0 flex items-center gap-4"
+         data-controller="query-status"
+         data-query-status-query-id-value="">
+      <span id="status-text">Ready</span>
+      <span id="status-bytes" class="hidden"></span>
+      <span id="status-cost" class="hidden"></span>
+      <span id="status-duration" class="hidden"></span>
+      <span id="status-error" class="hidden text-red-400"></span>
+    </div>
+
+    <%# Results grid %>
+    <div id="results-container"
+         class="flex-1 min-h-[200px] overflow-hidden"
+         data-controller="results">
+      <div id="results-grid" class="h-full w-full"></div>
+    </div>
+  </div>
+</div>

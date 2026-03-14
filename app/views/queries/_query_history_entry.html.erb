@@ -1,0 +1,23 @@
+<div id="<%= dom_id(query) %>"
+     class="px-3 py-2 border-b border-zinc-800/50 hover:bg-zinc-800/50 cursor-pointer transition-colors"
+     data-action="click->query-history#loadQuery"
+     data-query-history-sql-param="<%= query.sql %>"
+     data-query-history-id-param="<%= query.id %>">
+  <div class="flex items-center justify-between mb-1">
+    <% case query.status %>
+    <% when "succeeded" %>
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+    <% when "failed" %>
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500"></span>
+    <% when "cancelled" %>
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+    <% else %>
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+    <% end %>
+    <span class="text-[10px] text-zinc-600"><%= time_ago_in_words(query.created_at) %> ago</span>
+  </div>
+  <p class="text-xs text-zinc-400 font-mono truncate"><%= truncate(query.sql, length: 80) %></p>
+  <% if query.cost_estimate %>
+    <span class="text-[10px] text-zinc-600">$<%= query.cost_estimate %></span>
+  <% end %>
+</div>
