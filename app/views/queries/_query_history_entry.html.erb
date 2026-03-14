@@ -4,20 +4,36 @@
      data-query-history-sql-param="<%= query.sql %>"
      data-query-history-id-param="<%= query.id %>">
   <div class="flex items-center justify-between mb-1">
-    <% case query.status %>
-    <% when "succeeded" %>
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-    <% when "failed" %>
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500"></span>
-    <% when "cancelled" %>
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
-    <% else %>
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-    <% end %>
+    <div class="flex items-center gap-1.5">
+      <% case query.status %>
+      <% when "succeeded" %>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <% when "failed" %>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-red-500"></span>
+      <% when "cancelled" %>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+      <% else %>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+      <% end %>
+      <% if query.execution_time_ms %>
+        <span class="text-[10px] text-zinc-600"><%= (query.execution_time_ms / 1000.0).round(1) %>s</span>
+      <% end %>
+    </div>
     <span class="text-[10px] text-zinc-600"><%= time_ago_in_words(query.created_at) %> ago</span>
   </div>
   <p class="text-xs text-zinc-400 font-mono truncate"><%= truncate(query.sql, length: 80) %></p>
-  <% if query.cost_estimate %>
-    <span class="text-[10px] text-zinc-600">$<%= query.cost_estimate %></span>
-  <% end %>
+  <div class="flex items-center gap-2 mt-0.5">
+    <% if query.cost_estimate && query.cost_estimate > 0 %>
+      <span class="text-[10px] text-zinc-600">$<%= query.cost_estimate %></span>
+    <% end %>
+    <% if query.bytes_scanned && query.bytes_scanned > 0 %>
+      <span class="text-[10px] text-zinc-600"><%= number_to_human_size(query.bytes_scanned) %></span>
+    <% end %>
+    <% if query.result_reused %>
+      <span class="text-[10px] text-emerald-600">cached</span>
+    <% end %>
+    <% if query.workgroup.present? && query.workgroup != "primary" %>
+      <span class="text-[10px] text-zinc-700"><%= query.workgroup %></span>
+    <% end %>
+  </div>
 </div>

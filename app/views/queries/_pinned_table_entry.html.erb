@@ -1,0 +1,21 @@
+<div id="<%= dom_id(pinned_table) %>"
+     class="px-3 py-1.5 border-b border-zinc-800/50 flex items-center justify-between group hover:bg-zinc-800/50"
+     data-controller="pinned-table"
+     data-pinned-table-database-value="<%= pinned_table.database %>"
+     data-pinned-table-table-name-value="<%= pinned_table.table_name %>"
+     data-action="click->query-history#loadQuery"
+     data-query-history-sql-param="<%= "SELECT * FROM #{pinned_table.full_name} LIMIT 100" %>"
+     data-query-history-id-param="">
+  <div class="flex items-center gap-2 min-w-0">
+    <span class="text-[10px] text-zinc-600 shrink-0"><%= pinned_table.database %>.</span>
+    <span class="text-xs text-zinc-300 font-mono truncate"><%= pinned_table.table_name %></span>
+  </div>
+  <div class="flex items-center gap-2 shrink-0">
+    <span class="text-[10px] text-zinc-600" data-pinned-table-target="freshness"></span>
+    <%= button_to pinned_table_path(pinned_table), method: :delete,
+      class: "opacity-0 group-hover:opacity-100 text-[10px] text-zinc-600 hover:text-zinc-400 transition-all cursor-pointer",
+      data: { turbo_stream: true } do %>
+      ×
+    <% end %>
+  </div>
+</div>

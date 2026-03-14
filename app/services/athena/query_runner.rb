@@ -55,6 +55,13 @@ module Athena
       @query
     end
 
+    def cancel!
+      client.stop_query_execution(query_execution_id: @query.athena_query_id)
+      @query.update!(status: "cancelled")
+      broadcast_status
+      @query
+    end
+
     def poll_until_complete!
       loop do
         poll!

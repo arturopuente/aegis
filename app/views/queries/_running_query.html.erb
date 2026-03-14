@@ -1,0 +1,18 @@
+<div id="running_<%= dom_id(query) %>"
+     class="px-3 py-2 border-b border-zinc-800/50 flex items-center justify-between group"
+     data-controller="elapsed-time"
+     data-elapsed-time-started-at-value="<%= query.created_at.iso8601 %>">
+  <div class="flex-1 min-w-0 mr-2">
+    <p class="text-xs text-zinc-300 font-mono truncate"><%= truncate(query.sql, length: 60) %></p>
+    <div class="flex items-center gap-2 mt-0.5">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+      <span class="text-[10px] text-zinc-500 capitalize"><%= query.status %></span>
+      <span class="text-[10px] text-zinc-600" data-elapsed-time-target="display">0s</span>
+    </div>
+  </div>
+  <%= button_to cancel_query_path(query), method: :post,
+    class: "opacity-0 group-hover:opacity-100 text-[10px] text-red-400 hover:text-red-300 transition-all cursor-pointer shrink-0",
+    data: { turbo_stream: true } do %>
+    Kill
+  <% end %>
+</div>
