@@ -10,7 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_14_010402) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_14_020000) do
+  create_table "explain_plans", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.json "parsed_nodes"
+    t.integer "query_id", null: false
+    t.text "raw_plan", null: false
+    t.datetime "updated_at", null: false
+    t.index ["query_id"], name: "index_explain_plans_on_query_id"
+  end
+
+  create_table "pinned_tables", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "database", null: false
+    t.integer "position"
+    t.string "region"
+    t.string "table_name", null: false
+    t.datetime "updated_at", null: false
+    t.index ["database", "table_name"], name: "index_pinned_tables_on_database_and_table_name", unique: true
+  end
+
   create_table "queries", force: :cascade do |t|
     t.string "athena_query_id"
     t.string "auto_summary"
@@ -32,4 +51,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_14_010402) do
     t.index ["created_at"], name: "index_queries_on_created_at"
     t.index ["status"], name: "index_queries_on_status"
   end
+
+  add_foreign_key "explain_plans", "queries"
 end

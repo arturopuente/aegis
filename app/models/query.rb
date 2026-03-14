@@ -1,6 +1,8 @@
 class Query < ApplicationRecord
   STATUSES = %w[submitted queued running succeeded failed cancelled].freeze
 
+  has_many :explain_plans, dependent: :destroy
+
   validates :sql, presence: true
   validates :status, inclusion: { in: STATUSES }, allow_nil: true
 
@@ -9,6 +11,10 @@ class Query < ApplicationRecord
 
   def terminal?
     %w[succeeded failed cancelled].include?(status)
+  end
+
+  def succeeded?
+    status == "succeeded"
   end
 
   def cost_estimate

@@ -19,17 +19,42 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="h-full flex flex-col bg-zinc-950 text-zinc-200 overflow-hidden">
+  <body class="h-full flex flex-col bg-zinc-950 text-zinc-200 overflow-hidden"
+        data-controller="transient-menu command-palette">
     <header class="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800 shrink-0">
       <div class="flex items-center gap-3">
         <h1 class="text-sm font-bold tracking-wider text-zinc-100 uppercase">aegis</h1>
         <span class="text-xs text-zinc-500">Athena Porcelain</span>
       </div>
-      <div id="global-status" class="text-xs text-zinc-500"></div>
+      <div id="global-status" class="text-xs text-zinc-500 flex items-center gap-3">
+        <% if (running = Query.running.count) > 0 %>
+          <span class="text-amber-400"><%= running %> running</span>
+        <% end %>
+        <kbd class="text-[10px] text-zinc-600 cursor-pointer hover:text-zinc-400" title="Keyboard shortcuts">?</kbd>
+      </div>
     </header>
 
     <main class="flex-1 flex overflow-hidden">
       <%= yield %>
     </main>
+
+    <%# Transient menu overlay %>
+    <div class="hidden" data-transient-menu-target="overlay"></div>
+
+    <%# Command palette modal %>
+    <div class="hidden fixed inset-0 z-50" data-command-palette-target="modal">
+      <div class="fixed inset-0 bg-black/50" data-action="click->command-palette#close"></div>
+      <div class="fixed top-[20%] left-1/2 -translate-x-1/2 z-50 bg-zinc-800 border border-zinc-700 rounded-lg shadow-xl w-[560px] max-h-[60vh] flex flex-col">
+        <div class="p-3 border-b border-zinc-700">
+          <input type="text"
+                 class="w-full bg-transparent text-sm text-zinc-200 placeholder-zinc-600 outline-none"
+                 placeholder="Search tables, queries, columns..."
+                 data-command-palette-target="input"
+                 data-action="input->command-palette#search"
+                 autocomplete="off">
+        </div>
+        <div class="overflow-y-auto max-h-[400px]" data-command-palette-target="results"></div>
+      </div>
+    </div>
   </body>
 </html>

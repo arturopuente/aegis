@@ -1,0 +1,35 @@
+<div class="flex flex-col h-full">
+  <div class="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800 shrink-0">
+    <div class="flex items-center gap-3">
+      <h2 class="text-sm font-semibold text-zinc-200">EXPLAIN Plan</h2>
+      <span class="text-xs text-zinc-500">Query #<%= @plan.query_id %></span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="text-xs text-zinc-500 hover:text-zinc-300 cursor-pointer"
+              data-action="click->plan-graph#toggleRaw">Toggle Raw</button>
+      <%= link_to "Back", queries_path, class: "text-xs text-zinc-500 hover:text-zinc-300" %>
+    </div>
+  </div>
+
+  <div class="flex-1 flex overflow-hidden" data-controller="plan-graph"
+       data-plan-graph-plan-value="<%= j @plan.parsed.to_json %>">
+    <%# Visual graph %>
+    <div class="flex-1 overflow-auto p-4" data-plan-graph-target="canvas">
+      <svg data-plan-graph-target="svg" class="w-full"></svg>
+    </div>
+
+    <%# Detail sidebar %>
+    <aside class="w-72 bg-zinc-900 border-l border-zinc-800 overflow-y-auto shrink-0 hidden"
+           data-plan-graph-target="detail">
+      <div class="p-3">
+        <h3 class="text-xs font-semibold text-zinc-400 mb-2" data-plan-graph-target="detailTitle">Node Detail</h3>
+        <div data-plan-graph-target="detailContent" class="text-xs text-zinc-500 space-y-2"></div>
+      </div>
+    </aside>
+
+    <%# Raw plan (hidden by default) %>
+    <div class="hidden flex-1 overflow-auto p-4" data-plan-graph-target="raw">
+      <pre class="text-xs text-zinc-400 font-mono whitespace-pre"><%= @plan.raw_plan %></pre>
+    </div>
+  </div>
+</div>

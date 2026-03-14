@@ -11,7 +11,58 @@ Rails.application.routes.draw do
 
   root "queries#index"
   resources :queries, only: [ :index, :create, :show, :destroy ] do
-    member { get :results }
+    member do
+      get :results
+      post :cancel
+      post :explain
+      get :step_through
+    end
     collection { delete :clear }
+  end
+
+  # Phase 7: EXPLAIN plan visualization
+  resources :explain_plans, only: [ :show, :create ] do
+    collection do
+      post :compare
+    end
+    member do
+      get :step_through
+    end
+  end
+
+  resources :pinned_tables, only: [ :create, :destroy ] do
+    collection { get :freshness }
+  end
+  get "workgroups", to: "workgroups#index"
+
+  # Phase 4: Command palette
+  get "command_palette/search", to: "command_palette#search"
+
+  # Phase 5: SQL intelligence
+  scope :sql, controller: :sql do
+    post :expand_star
+    post :extract_cte
+    post :inline_cte
+    post :join_suggestions
+    post :dead_columns
+    post :type_warnings
+    get  :temporal_templates
+  end
+
+  # Phase 6: Cost awareness
+  scope :cost, controller: :cost do
+    post :analyze
+    post :explain
+    post :rewrite_suggestions
+  end
+
+  # Phase 3: Schema browser
+  scope :schema, controller: :schema_browser, as: :schema_browser do
+    get :databases
+    get :tables
+    get :columns
+    get :partitions
+    get :s3_stats
+    get :relationships
   end
 end
