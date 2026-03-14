@@ -5,9 +5,9 @@ module Sql
     SELECT_STAR_PATTERN = /SELECT\s+(?:(\w+)\.)?\*/i
     FROM_PATTERN = /FROM\s+(?:(\w+)\.)?(\w+)(?:\s+(?:AS\s+)?(\w+))?/i
     JOIN_PATTERN = /JOIN\s+(?:(\w+)\.)?(\w+)(?:\s+(?:AS\s+)?(\w+))?\s+ON\s+/i
-    WHERE_PATTERN = /WHERE\s+(.*?)(?:GROUP\s+BY|ORDER\s+BY|HAVING|LIMIT|UNION|$)/ims
-    GROUP_BY_PATTERN = /GROUP\s+BY\s+(.*?)(?:ORDER\s+BY|HAVING|LIMIT|UNION|$)/ims
-    ORDER_BY_PATTERN = /ORDER\s+BY\s+(.*?)(?:LIMIT|UNION|$)/ims
+    WHERE_PATTERN = /WHERE\s+([\s\S]*?)(?=\bGROUP\s+BY\b|\bORDER\s+BY\b|\bHAVING\b|\bLIMIT\b|\bUNION\b|\z)/i
+    GROUP_BY_PATTERN = /GROUP\s+BY\s+([\s\S]*?)(?=\bORDER\s+BY\b|\bHAVING\b|\bLIMIT\b|\bUNION\b|\z)/i
+    ORDER_BY_PATTERN = /ORDER\s+BY\s+([\s\S]*?)(?=\bLIMIT\b|\bUNION\b|\z)/i
 
     attr_reader :sql
 
@@ -40,11 +40,17 @@ module Sql
       parse_column_list(col_text)
     end
 
+    RESERVED_WORDS = %w[
+      JOIN INNER LEFT RIGHT FULL OUTER CROSS ON WHERE GROUP ORDER HAVING LIMIT
+      UNION INTERSECT EXCEPT SET SELECT FROM AS AND OR NOT IN IS BETWEEN LIKE
+      WITH WHEN THEN ELSE END CASE NULL TRUE FALSE
+    ].to_set.freeze
+
     def from_tables
       tables = []
       main_query = strip_ctes
-      main_query.scan(/(?:FROM|JOIN)\s+(?:(\w+)\.)?(\w+)(?:\s+(?:AS\s+)?(\w+))?/i) do |db, table, alias_name|
-        tables << { database: db, table: table, alias: alias_name }
+      main_query.scan(/(?:FROM|JOIN)\s+(?:(\w+)\.)?(\w+)(?:\s+AS\s+(\w+)|\s+(?!JOIN\b|INNER\b|LEFT\b|RIGHT\b|FULL\b|OUTER\b|CROSS\b|ON\b|WHERE\b|GROUP\b|ORDER\b|HAVING\b|LIMIT\b|UNION\b|SET\b|SELECT\b)(\w+))?/i) do |db, table, as_alias, implicit_alias|
+        tables << { database: db, table: table, alias: as_alias || implicit_alias }
       end
       tables
     end
@@ -91,7 +97,7 @@ module Sql
       # Simple comma-split that respects parentheses
       cols = []
       depth = 0
-      current = ""
+      current = +""
       text.each_char do |c|
         case c
         when "(" then depth += 1; current << c
@@ -99,7 +105,7 @@ module Sql
         when ","
           if depth == 0
             cols << current.strip
-            current = ""
+            current = +""
           else
             current << c
           end

@@ -33,6 +33,11 @@ class SqlController < ApplicationController
     render json: warnings
   end
 
+  def format
+    formatted = Sql::Formatter.new(params[:sql]).format
+    render json: { sql: formatted }
+  end
+
   def temporal_templates
     render json: [
       { label: "Last 7 days", template: "dt >= date_add('day', -7, current_date)" },

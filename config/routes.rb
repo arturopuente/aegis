@@ -46,6 +46,7 @@ Rails.application.routes.draw do
     post :join_suggestions
     post :dead_columns
     post :type_warnings
+    post :format
     get  :temporal_templates
   end
 
