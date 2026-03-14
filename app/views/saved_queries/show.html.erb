@@ -1,0 +1,84 @@
+<div class="flex flex-col h-full" data-controller="parameterized-query"
+     data-parameterized-query-id-value="<%= @saved_query.id %>">
+  <div class="flex items-center justify-between px-4 py-2 bg-stone-100 border-b border-stone-200 shrink-0">
+    <div class="flex items-center gap-3">
+      <h2 class="text-sm font-semibold text-stone-800"><%= @saved_query.name %></h2>
+      <% if @saved_query.database.present? %>
+        <span class="text-xs text-stone-400">db: <%= @saved_query.database %></span>
+      <% end %>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="bg-stone-800 hover:bg-stone-700 text-white text-xs font-medium px-3 py-1 rounded cursor-pointer transition-colors"
+              data-action="click->parameterized-query#run">Run</button>
+      <%= link_to "All", saved_queries_path, class: "text-xs text-stone-500 hover:text-stone-700" %>
+      <%= link_to "Home", queries_path, class: "text-xs text-stone-500 hover:text-stone-700" %>
+    </div>
+  </div>
+
+  <div class="flex-1 flex overflow-hidden">
+    <%# Parameter controls %>
+    <% if @saved_query.parameterized? %>
+      <div class="w-72 bg-stone-100 border-r border-stone-200 overflow-y-auto shrink-0 p-3 space-y-3">
+        <h3 class="text-xs font-semibold text-stone-500 uppercase tracking-wide">Parameters</h3>
+        <% @saved_query.parameter_definitions.each do |param| %>
+          <div class="space-y-1">
+            <label class="text-xs text-stone-600 font-medium"><%= param[:name] %></label>
+            <% case param[:type] %>
+            <% when "date" %>
+              <input type="date"
+                     name="<%= param[:name] %>"
+                     value="<%= param[:default] %>"
+                     data-parameterized-query-target="param"
+                     data-param-name="<%= param[:name] %>"
+                     class="w-full bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 focus:outline-none focus:border-stone-400">
+            <% when "datetime" %>
+              <input type="datetime-local"
+                     name="<%= param[:name] %>"
+                     value="<%= param[:default] %>"
+                     data-parameterized-query-target="param"
+                     data-param-name="<%= param[:name] %>"
+                     class="w-full bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 focus:outline-none focus:border-stone-400">
+            <% when "integer", "float" %>
+              <input type="number"
+                     name="<%= param[:name] %>"
+                     value="<%= param[:default] %>"
+                     data-parameterized-query-target="param"
+                     data-param-name="<%= param[:name] %>"
+                     class="w-full bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 focus:outline-none focus:border-stone-400">
+            <% else %>
+              <% if param[:values]&.any? %>
+                <select name="<%= param[:name] %>"
+                        data-parameterized-query-target="param"
+                        data-param-name="<%= param[:name] %>"
+                        class="w-full bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 focus:outline-none focus:border-stone-400">
+                  <% param[:values].each do |v| %>
+                    <option value="<%= v %>" <%= 'selected' if v == param[:default] %>><%= v %></option>
+                  <% end %>
+                </select>
+              <% else %>
+                <input type="text"
+                       name="<%= param[:name] %>"
+                       value="<%= param[:default] %>"
+                       data-parameterized-query-target="param"
+                       data-param-name="<%= param[:name] %>"
+                       class="w-full bg-white border border-stone-300 rounded px-2 py-1 text-xs text-stone-800 focus:outline-none focus:border-stone-400">
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%# Query preview + results %>
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <div class="p-3 border-b border-stone-200 shrink-0">
+        <pre class="text-xs text-stone-600 font-mono bg-stone-50 rounded p-2 overflow-x-auto max-h-32"
+             data-parameterized-query-target="preview"><%= @saved_query.sql %></pre>
+      </div>
+      <div class="px-3 py-1 text-[10px] text-stone-400 shrink-0" data-parameterized-query-target="status">Ready</div>
+      <div class="flex-1 overflow-hidden" data-parameterized-query-target="results">
+        <div id="saved-query-results-grid" class="h-full w-full"></div>
+      </div>
+    </div>
+  </div>
+</div>
