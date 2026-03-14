@@ -1,0 +1,37 @@
+<% if detail %>
+  <%# Partition keys first %>
+  <% detail[:partition_keys].each do |pk| %>
+    <div class="flex items-center gap-2 px-3 py-0.5 hover:bg-zinc-800/30 cursor-pointer"
+         data-action="click->schema-browser#insertColumn"
+         data-column="<%= pk[:name] %>"
+         data-table="<%= detail[:database] %>.<%= detail[:name] %>">
+      <span class="text-[11px] text-amber-400 font-medium"><%= pk[:name] %></span>
+      <span class="text-[9px] text-zinc-600"><%= pk[:type] %></span>
+      <span class="text-[9px] text-amber-400/60">partition</span>
+    </div>
+  <% end %>
+  <%# Regular columns %>
+  <% detail[:columns].each do |col| %>
+    <div class="flex items-center gap-2 px-3 py-0.5 hover:bg-zinc-800/30 cursor-pointer"
+         data-action="click->schema-browser#insertColumn"
+         data-column="<%= col[:name] %>"
+         data-table="<%= detail[:database] %>.<%= detail[:name] %>">
+      <span class="text-[11px] text-zinc-400"><%= col[:name] %></span>
+      <span class="text-[9px] text-zinc-600"><%= col[:type] %></span>
+      <% if col[:comment].present? %>
+        <span class="text-[9px] text-zinc-700 truncate" title="<%= col[:comment] %>"><%= col[:comment] %></span>
+      <% end %>
+    </div>
+  <% end %>
+  <%# Footer actions %>
+  <div class="flex items-center gap-2 px-3 py-1 border-t border-zinc-800/50 mt-1">
+    <button class="text-[9px] text-zinc-600 hover:text-zinc-400 transition-colors"
+            data-action="click->schema-browser#loadPartitions"
+            data-database="<%= detail[:database] %>"
+            data-table="<%= detail[:name] %>">partitions</button>
+    <button class="text-[9px] text-zinc-600 hover:text-zinc-400 transition-colors"
+            data-action="click->schema-browser#loadS3Stats"
+            data-database="<%= detail[:database] %>"
+            data-table="<%= detail[:name] %>">s3 info</button>
+  </div>
+<% end %>

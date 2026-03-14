@@ -1,0 +1,33 @@
+<% tables.each do |table| %>
+  <div class="group" data-controller="section-fold" data-section-fold-url-value="<%= schema_browser_columns_path(database: database, table: table[:name]) %>">
+    <button class="w-full flex items-center gap-1.5 px-3 py-1 text-left hover:bg-zinc-800/50 transition-colors"
+            data-action="click->section-fold#toggle"
+            data-schema-table="<%= database %>.<%= table[:name] %>">
+      <span class="text-zinc-600 text-[10px] transition-transform" data-section-fold-target="arrow">&#9654;</span>
+      <span class="text-[11px] text-zinc-300"><%= table[:name] %></span>
+      <% if table[:storage_format] %>
+        <% tier = Glue::CatalogBrowser.new.format_cost_tier(table[:storage_format]) %>
+        <span class="text-[9px] px-1 rounded
+          <%= case tier
+              when 'low' then 'text-emerald-400 bg-emerald-400/10'
+              when 'medium' then 'text-amber-400 bg-amber-400/10'
+              when 'high' then 'text-red-400 bg-red-400/10'
+              else 'text-zinc-500 bg-zinc-500/10'
+              end %>"><%= table[:storage_format] %></span>
+      <% end %>
+      <% if table[:partition_keys].any? %>
+        <span class="text-[9px] text-zinc-600" title="<%= table[:partition_keys].map { |p| p[:name] }.join(', ') %>">
+          P:<%= table[:partition_keys].size %>
+        </span>
+      <% end %>
+      <% if table[:parameters]["projection.enabled"]&.downcase == "true" %>
+        <span class="text-[9px] text-blue-400">proj</span>
+      <% end %>
+    </button>
+    <div class="hidden pl-3" data-section-fold-target="content">
+      <div data-section-fold-target="lazyContent" class="py-1">
+        <span class="text-[10px] text-zinc-600 px-3">Loading...</span>
+      </div>
+    </div>
+  </div>
+<% end %>
